@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 5</title>
+    <style>
+          body {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #f5f6fa;
+    padding: 2rem 1rem;
+  }
+ 
+  .page-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #d0d5dd;
+  }
+ 
+  .theme-header {
+    background-color: #1c3557;
+    padding: 2rem 2.5rem;
+    border-bottom: 4px solid #c9962b;
+  }
+  .theme-header .course-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9962b;
+    margin-bottom: 0.4rem;
+  }
+
+    .theme-header .project-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .theme-header .project-description {
+        font-size: 1rem;
+        color: #d0d5dd;
+        margin-top: 0.5rem;
+        }
+    .theme-content {
+        padding: 2rem 2.5rem;
+    }
+    .theme-content h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .theme-content p {
+        margin-bottom: 1rem;
+    }
+    .theme-content code {
+        background-color: #f0f0f0;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.95rem;
+    }
+
+    ol {
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    ol li {
+        margin-bottom: 0.5rem;
+    }
+
+    .emphasis {
+        font-style: italic;
+        color: #1c3557;
+    }
+
+    .key-term {
+        font-weight: 700;
+        color: #c9962b;
+    }
+
+    .theme-content h3,
+    .theme-content h4 {
+        color: #1c3557;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+    }
+
+    .highlight-box {
+        background: #eef4ff;
+        border-left: 4px solid #c9962b;
+        padding: 1rem 1.25rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+    }
+
+    .img-block {
+        margin: 1.75rem 0;
+        text-align: center;
+    }
+
+    .img-block img,
+    .img-block iframe {
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .img-caption {
+        margin-top: 0.65rem;
+        font-size: 0.9rem;
+        color: #556679;
+    }
+
+    .tip {
+        background: #f7fbff;
+        border: 1px solid #cce5ff;
+        border-left: 4px solid #1c3557;
+        padding: 1rem 1.25rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+        color: #1a1a1a;
+    }
+
+    .text-emphasis {
+        font-weight: 700;
+        color: #1c3557;
+    }
+
+    .icon-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.8rem;
+        background: #f0f4ff;
+        border: 1px solid #d0d5dd;
+        border-radius: 999px;
+        color: #1c3557;
+        font-size: 0.95rem;
+    }
+
+    .accordion {
+        display: grid;
+        gap: 0;
+        margin-top: 1rem;
+        border: 1px solid #d0d5dd;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .accordion-btn {
+        width: 100%;
+        background: #f7f9fc;
+        border: none;
+        border-bottom: 1px solid #d0d5dd;
+        padding: 1rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1c3557;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .accordion-btn:hover,
+    .accordion-btn:focus {
+        background: #eef4ff;
+    }
+
+    .accordion-btn .icon {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 999px;
+        border: 1px solid #c9962b;
+        color: #1c3557;
+        font-weight: 700;
+        transition: transform 0.2s ease;
+    }
+
+    .accordion-btn[aria-expanded="true"] .icon {
+        transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+        padding: 1rem 1.25rem 1.5rem;
+        background: #f9fbff;
+    }
+
+    #panel-1,
+    #panel-2 {
+        padding: 1rem 1.25rem 1.5rem;
+        background: #f9fbff;
+        border: 1px solid #d0d5dd;
+        border-radius: 12px;
+        margin-top: 0.75rem;
+    }
+
+    .theme-content a {
+        color: #1c3557;
+        text-decoration: underline;
+    }
+
+    .theme-content a:hover,
+    .theme-content a:focus {
+        color: #0f2344;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+        transform: translateY(-1px);
+        outline: none;
+    }
+
+    .btn-primary {
+        background-color: #1c3557;
+        color: #ffffff;
+        border: 1px solid #1c3557;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+        background-color: #142540;
+        border-color: #142540;
+        color: #ffffff;
+    }
+
+    .btn-secondary {
+        background-color: #f0f4ff;
+        color: #1c3557;
+        border: 1px solid #d0d5dd;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+        background-color: #e1e9ff;
+        border-color: #c0c9db;
+    }
+
+    .page-footer {
+        margin: 2rem 0 0;
+        padding: 1rem 1.25rem;
+        background: #f5f6fa;
+        color: #556679;
+        font-size: 0.9rem;
+        text-align: center;
+        border-top: 1px solid #d0d5dd;
+        border-radius: 0 0 8px 8px;
+    }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="theme-header">
+            <p class="course-label"> BATECH 189 - Project 5</p>
+            <h1 class="project-title">Web Accessibility &amp; Digital Design</h1>
+            <p class="project-description">A themed unit overview for accessible digital design and WCAG awareness.</p>
+        
+        </div>
+
+    <div class="theme-content">
+    <h2>Unit Overview</h2>
+ 
+    <p>
+      This unit introduces the principles of <span class="key-term">web accessibility</span> and
+      how thoughtful digital design improves the experience for all users — not just those with
+      disabilities. By the end of Unit 3, you will be able to evaluate a webpage against the
+      WCAG 2.1 guidelines and apply those standards in your own work.
+    </p>
+ 
+    <div class="highlight-box">
+      <p>
+        <span class="emphasis">Accessibility is not optional.</span> Section 508 of the
+        Rehabilitation Act and the Americans with Disabilities Act (ADA) legally require that
+        digital content produced by federally funded institutions be accessible. Our university
+        is subject to both laws.
+      </p>
+      <p>
+        As you work through this unit, keep in mind that good accessibility practices also
+        improve SEO, page performance, and overall usability for every user.
+      </p>
+    </div>
+
+    <figure class="img-block">
+      <img
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80"
+        alt="A team of students collaborates around a laptop, reviewing a website's color contrast ratios on an external monitor in a bright classroom setting."
+        width="560"
+        height="315"
+      />
+      <figcaption class="img-caption">
+        Source: Unsplash / <a href="https://unsplash.com/photos/photo-1519389950473" target="_blank" rel="noopener">Marvin Meyer</a>, free to use under the Unsplash License.
+      </figcaption>
+    </figure>
+
+    <h2>Learning Objectives</h2>
+ 
+    <p>After completing all activities in this unit, you will be able to:</p>
+ 
+    <ol>
+      <li>Define web accessibility and explain its legal and ethical importance.</li>
+      <li>Identify the four WCAG 2.1 principles: Perceivable, Operable, Understandable, Robust.</li>
+      <li>Use automated tools (WAVE, axe DevTools) to detect common accessibility errors.</li>
+      <li>Apply accessible color contrast ratios to text and UI components.</li>
+      <li>Write descriptive alternative text for images, charts, and diagrams.</li>
+      <li>Structure HTML documents with a logical heading hierarchy.</li>
+    </ol>
+
+    <h2>Key Concepts</h2>
+    <h3>The WCAG 2.1 Principles</h3>
+    <p>
+        <span class="key-term">Web Accessibility:</span> The practice of designing and developing
+        websites that can be used by people with a wide range of abilities and disabilities.
+        Accessibility ensures that everyone, regardless of their physical or cognitive abilities,
+        can perceive, understand, navigate, and interact with the web.
+    </p>
+    <ul>
+        <li><span class="key-term"><strong>Perceivable:</strong></span> Information and user interface components must be presentable to users in ways they can perceive. This includes providing text alternatives for non-text content, making it easier for users to see and hear content, and ensuring that content can be presented in different ways without losing information.</li>
+        <li><span class="key-term"><strong>Operable:</strong></span> User interface components and navigation must be operable. This means that users must be able to interact with all controls and interactive elements using a keyboard, and that there should be enough time for users to read and use content.</li>
+        <li><span class="key-term"><strong>Understandable:</strong></span> Information and the operation of user interface must be understandable. This includes making text readable and understandable, ensuring that web pages appear and operate in predictable ways, and helping users avoid and correct mistakes.</li>
+        <li><span class="key-term"><strong>Robust:</strong></span> Content must be robust enough that it can be interpreted reliably by a wide variety of user agents, including assistive technologies. This means using clean, semantic HTML and following web standards to ensure compatibility across different browsers and devices.</li>
+    </ul>
+    <h3>Color Contrast Requirements</h3>
+ 
+    <p>
+      <strong>WCAG 2.1</strong> specifies minimum contrast ratios between text and its background. Failing to
+      meet these thresholds is one of the most common accessibility errors found in audits.
+    </p>
+ 
+    <h4>Minimum Contrast Ratios (Level AA)</h4>
+ 
+    <ul>
+      <li>Normal text (under 18 pt): minimum ratio of <strong>4.5:1</strong></li>
+      <li>Large text (18 pt / 14 pt bold or larger): minimum ratio of <strong>3:1</strong></li>
+      <li>UI components and graphical objects: minimum ratio of <strong>3:1</strong></li>
+      <li>Decorative images or inactive UI: <em>no requirement</em></li>
+    </ul>
+ 
+    <div class="tip">
+      <strong>&#9998; Tip:</strong> Use the free
+      <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a>
+      to test any foreground/background colour pair instantly. Aim for AAA (7:1) where possible.
+    </div>
+ 
+    <h3>Semantic HTML and Heading Structure</h3>
+    <p>
+      Screen readers rely on a logical, hierarchical heading structure to let users navigate
+      large pages efficiently. In Canvas, the page title is automatically rendered as an
+      <code>&lt;h1&gt;</code>, so <span class="text-emphasis">your content headings should
+      begin at H2</span> and descend logically (H3, H4 — never skip levels).
+    </p>
+ 
+    <h4>Common Heading Mistakes</h4>
+    <ul>
+      <li>Skipping from H2 directly to H4</li>
+      <li>Using heading tags purely for visual size, not document structure</li>
+      <li>Using bold paragraphs instead of proper heading tags</li>
+      <li>Having multiple H1 elements on one page</li>
+    </ul>
+
+     <h2>Tools &amp; Resources</h2>
+ 
+    
+    <h3>Required Reading</h3>
+ 
+   
+    <ol>
+      <li>
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener">
+          WCAG 2.1 Quick Reference
+        </a> — W3C Web Accessibility Initiative (read Principles 1–2 this week).
+      </li>
+      <li>
+        WebAIM. (2023). <em>Introduction to Web Accessibility.</em>
+        <a href="https://webaim.org/intro/" target="_blank" rel="noopener">https://webaim.org/intro/</a>
+      </li>
+      <li>
+        MDN Web Docs. (2024). <em>Accessibility.</em>
+        <a href="https://developer.mozilla.org/en-US/docs/Learn/Accessibility" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn/Accessibility</a>
+      </li>
+    </ol>
+ 
+    <figure style="float: right; margin: 0 0 1rem 1.5rem; max-width: 260px; text-align: center;">
+      <img
+        src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=400&q=80"
+        alt="Close-up of a screen reader software interface on a laptop, showing text highlighted line-by-line as audio plays through headphones resting on the desk."
+        width="260"
+        height="173"
+        style="border: 3px solid #c9962b; border-radius: 6px; display: block; width: 100%; height: auto;"
+      />
+      <figcaption class="img-caption" style="font-size: 0.73rem;">
+        Source: Unsplash / <a href="https://unsplash.com/photos/photo-1587440871875" target="_blank" rel="noopener">Sigmund</a>, Unsplash License.
+      </figcaption>
+    </figure>
+ 
+   
+    <h3>Recommended Tools</h3>
+ 
+    <p>The following free tools will help you complete this unit's accessibility audit assignment:</p>
+ 
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem;">
+      <span class="icon-chip">&#128269; WAVE Evaluator</span>
+      <span class="icon-chip">&#9881; axe DevTools</span>
+      <span class="icon-chip">&#127760; WebAIM Contrast Checker</span>
+      <span class="icon-chip">&#127775; Lighthouse (Chrome)</span>
+      <span class="icon-chip">&#128203; NVDA Screen Reader</span>
+    </div>
+ 
+   
+    <h2>Assignments &amp; due dates</h2>
+ 
+
+    <h3>This Week's Tasks:</h3>
+ 
+    <div class="assignments" role="list">
+        <div>
+        <h3>Assignment 1 — Accessibility Audit Report</h3>
+        <div class="panel" id="panel-1" role="region" aria-labelledby="btn-1">
+          <h4>Instructions:</h4>
+          <p>
+            Choose any publicly accessible website (not one listed in class examples). Using
+            <strong>WAVE</strong> and <strong>axe DevTools</strong>, identify at least
+            <strong>five distinct accessibility errors</strong>. Document each error with:
+          </p>
+          <ul>
+            <li>A screenshot of the error in context</li>
+            <li>The WCAG 2.1 criterion violated (include the number, e.g., 1.1.1)</li>
+            <li>A written explanation of why it is an issue</li>
+            <li>A recommended fix</li>
+          </ul>
+          <p><strong>Due:</strong> Sunday, June 22, 11:59 PM &nbsp;|&nbsp; <strong>Worth:</strong> 60 points</p>
+        </div>
+      </div>
+      <div>
+        <h3>Assignment 2 — Remediation Proposal</h3>
+        <div class="panel" id="panel-2" role="region" aria-labelledby="btn-2">
+          <h4>Instructions:</h4>
+          <p>
+            Building on your Audit Report, write a 500–700 word remediation proposal addressed
+            to a fictional site owner. Your proposal must:
+          </p>
+          <ul>
+            <li>Prioritize fixes by severity (critical → serious → moderate)</li>
+            <li>Provide code-level examples for at least two fixes</li>
+            <li>Estimate the effort level for each fix (low / medium / high)</li>
+          </ul>
+          <p><strong>Due:</strong> Sunday, June 29, 11:59 PM &nbsp;|&nbsp; <strong>Worth:</strong> 40 points</p>
+        </div>
+      </div>
+      <div><h3>Discussion — Assistive Tech in the Wild</h3></div>
+      <div class="accordion" role="listitem">
+        <button
+          class="accordion-btn"
+          aria-expanded="false"
+          aria-controls="panel-3"
+          id="btn-3"
+          onclick="toggleAccordion(this)"
+        >
+          Discussion Post
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel" id="panel-3" role="region" aria-labelledby="btn-3">
+          <h4>Prompt:</h4>
+          <p>
+            Watch the 12-minute video <em>"How blind people use the web"</em> (linked in the
+            module). Then post a 150–200 word reflection addressing:
+          </p>
+          <ul>
+            <li>One moment in the video that surprised you and why</li>
+            <li>How this changes how you think about an element you regularly design or write</li>
+          </ul>
+          <p>Reply to at least <strong>two classmates</strong> with substantive responses (50+ words each).</p>
+          <p><strong>Due:</strong> Thursday, June 19, 11:59 PM &nbsp;|&nbsp; <strong>Worth:</strong> 20 points</p>
+        </div>
+      </div>
+ 
+    </div>
+        <h2>Getting Help</h2>
+ 
+
+    <h3>Office Hours &amp; Contact</h3>
+ 
+    <p>
+      Questions about the audit assignment or accessibility concepts? Reach out through one
+      of the channels below -
+    </p>
+ 
+    <div class="highlight-box" style="border-left-color:#1c3557; background-color:#f0f4f9;">
+      <p>
+        <strong>Instructor:</strong> Keith Rowley &nbsp;·&nbsp;
+        <strong>Email:</strong> <a href="mailto:keith.rowley@bellevuecollege.edu">k.rowley@bellevuecollege.edu</a><br>
+        <strong>Office Hours:</strong> Tuesdays 10 AM – 12 PM &amp; Thursdays 2 – 4 PM (Zoom link in course sidebar)<br>
+        <strong>Response Time:</strong> Within 48 hours on weekdays
+      </p>
+    </div>
+ 
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+      <a class="btn btn-primary" href="https://www.bellevuecollege.edu/drc/" target="_blank" rel="noopener">
+        Disability Resource Center &#8599;
+      </a>
+      <a class="btn btn-secondary" href="https://www.bellevuecollege.edu/asc/" target="_blank" rel="noopener">
+        Academic Success Center &#8599;
+      </a>
+    </div>
+ 
+  </div>
+ 
+  <footer class="page-footer">
+    BATECH 189 &nbsp;·&nbsp; Bellevue College &nbsp;·&nbsp; Last updated June 15, 2026
+    &nbsp;·&nbsp; Content licensed CC BY 4.0 unless otherwise noted.`
+  </footer>
+    </div>
+</body>
+</html>
